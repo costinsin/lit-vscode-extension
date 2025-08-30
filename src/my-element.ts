@@ -1,49 +1,26 @@
 import { html, css, LitElement } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
+
+import "@vscode-elements/elements";
 
 @customElement("my-element")
 export class MyElement extends LitElement {
-  static styles = css`
-    :host {
-      display: block;
-      border: solid 1px gray;
-      padding: 16px;
-      max-width: 800px;
-    }
-  `;
-
-  @property() name = "World";
-  @state() count = 0;
-
-  render() {
-    return html`
-      <h1>Hello, ${this.name}!</h1>
-      <button @click=${() => this.modify(1)} part="button">
-        Click Count: ${this.count}
-      </button>
-      <slot></slot>
-    `;
-  }
-
-  modify(val: number) {
-    this.count += val;
-  }
-
-  reset() {
-    this.count = 0;
-  }
-
-  async firstUpdated() {
-    window.addEventListener(
-      "message",
-      (e: any) => {
-        const message = e.data;
-        const { command } = message;
-        if (command === "reset") {
-          this.reset();
+    static styles = css`
+        :host {
+            display: block;
+            border: solid 1px gray;
+            padding: 16px;
+            max-width: 800px;
         }
-      },
-      false
-    );
-  }
+    `;
+
+    render() {
+        return html`
+            <vscode-radio-group label="Horizontal Radio Group" variant="horizontal">
+                <vscode-radio label="Lorem" name="horizontal-example"></vscode-radio>
+                <vscode-radio label="Ipsum" name="horizontal-example"></vscode-radio>
+                <vscode-radio label="Dolor" name="horizontal-example" checked></vscode-radio>
+            </vscode-radio-group>
+        `;
+    }
 }
